@@ -31,11 +31,45 @@ const TASKS = [
 mk("b2b-rate-card", "B2B Rate Card", "tag", "Backend and related functionality for B2B rate cards.", {
   url: "https://qa.rapidshyp.com/rateCard?tab=b2b",
   workflow: [],
+  context:[],
+  tech:["Database : b2b_tms_freight_additional, b2b_handling_charges, b2b_oda_charges, b2b_tms_freights, b2b_mst_shipper_zones, b2b_mst_ODA_types","Repository : api_service"],
   contribution: ["I have made '/get_b2b_rate_card' API to get data for this page. As this API return data of additional charges, handling charges, ODA charges and freight charges."],
+  challenges: ["Challenges in formatting the data and making it available for the front-end. I have used MongoDB aggregation to get the data in a single API call."],
+  impact:[],
+  links:[],
+  learnings:["Since it's my first task, so I suppose to figure out new think about development like formatting data, fetching data from mongodb through aggregation, making API and testing it."]
 }),
-  mk("buyer-communication-platform", "Buyer Communication Platform", "msg", "Buyer communication platform and communication-log workflows.", { tech: ["[Add services and collections]"] }),
-  mk("buyer-chat", "Buyer Chat", "chat", "Buyer chat capability built from scratch.", { workflow: ["Buyer opens chat", "[Add API flow]", "[Add storage / delivery step]", "Reply shown to the buyer"] }),
-  mk("manual-calling-order-verification", "Manual Calling & Order Verification", "phone", "Manual call service and order-verification pages.", { workflow: ["[Add calling step]", "[Add verification step]", "[Add result update step]"] }),
+  mk("buyer-communication-platform", "Buyer Communication Platform", "msg", "Buyer communication platform and communication-log workflows.", {
+    context:[], 
+    workflow:[],
+    impact:[],
+    links:[],
+    url: "https://qa.rapidshyp.com/settings/forwardCommunications/smsAndEmail",
+    contribution:["Changes done in the buyer communication configuration to make it work for B2C and B2B both."],
+    tech: ["Database: oms_sellers, mst_buyer_communication, oms_buyer_communication","Repository: api_service, buyer_communication, oms_consumer, ALL cpaas"],
+    challenges: ["Challenges in making the communication platform work for both B2C and B2B. I have made changes in the buyer communication configuration to make it work for both."],
+    learnings:["Since I have done some change in the buyer communication confirguration, against confirguration setting as I need to insert the entry in the oms_buyer_communication collection"]
+  }),
+  mk("buyer-chat", "Buyer Chat", "chat", "Buyer chat capability built from scratch.", { 
+    url :"https://qa.rapidshyp.com/settings/valueAddedService/rapidshypConnect?type=chat",
+    context:[], 
+    workflow:[],
+    impact:[],
+    links:[],
+    contribution: ["I need to make the apis of buyer chat, as this feature is built under RapidShyp Connect. I have made some APIs like '/get_sbc_chats_recent_history', '/get_sbc_chats_search_user', '/sent_message_sbc_chats', '/list_messages_user'."],
+    tech:["Database: oms_cpaas_sbc_chats, oms_sellers","Repository: api_service,"],
+    challenges:["I suppose to figure out the flow of buyer chat, and need to map data according to the frontend requirement.Need to fix the issue of chat json data, as the data is not coming in proper format, according to the frontend requirement."],
+    learnings: ["I have learned how to integrate the buyer chat feature with the existing RapidShyp Connect infrastructure."]
+  }),
+  mk("manual-calling-order-verification", "Manual Calling & Order Verification", "phone", "Manual call service and order-verification pages.", {
+    url:"https://qa.rapidshyp.com/iworkbench/OrderVerificationCalling/callAssignment",
+    workflow: [],
+    context: [],  
+    contribution: ["Made the whole Call Assignment page and Call Customer page and Call Summary page for order verifiction"],
+    tech:["Database: oms_shipment_ndr_actions, oms_ndr_assigned_calls, oms_shipments, oms_sellers, oms_cpaas_c2c_logs"],
+    challenges:["Challenges in making this manual calling feature, as I need to make the whole flow of order verification through manual calling. I have made the Call Assignment page, Call Customer page and Call Summary page for order verification.In this, type of data this order verification manual call page "],
+    
+  }),
   mk("whatsapp-sms-email", "WhatsApp, SMS & Email Notifications", "bell", "Communication triggers across WhatsApp, SMS and email.", {
     context: ["Triggers include Order Created, OOD, Return Pickup Exception, Return OOD and UND_ODA.", "[Add exact business context]"],
     tech: ["WhatsApp, SMS and email integrations", "Template handling and provider routing", "ZeptoMail MX18 fallback [Add configuration detail]"],
@@ -96,8 +130,7 @@ function renderNav() {
   $("navEmpty").hidden = list.length > 0;
 }
 
-function list(items) { return `<ul class="list">${items.map(i => `<li>${ph(i)}</li>`).join("")}</ul>`; }
-function section(title, body) { return body ? `<section class="card"><h2>${title}</h2>${body}</section>` : ""; }
+function list(items) { return items.length ? `<ul class="list">${items.map(i => `<li>${ph(i)}</li>`).join("")}</ul>` : ""; }function section(title, body) { return body ? `<section class="card"><h2>${title}</h2>${body}</section>` : ""; }
 
 function renderOverview() {
   const checks = store.get("checks", {});
@@ -149,11 +182,11 @@ function renderTask(t) {
     <p class="lead">${esc(t.summary)}</p>
     ${section("Business Context", list(t.context))}
     ${section("My Contribution", list(t.contribution))}
-    ${section("Technical Implementation", t.tech.length ? list(t.tech) : `<p class = "activity-detail"><span class="ph">Database : b2b_tms_freight_additional, b2b_handling_charges, b2b_oda_charges, b2b_tms_freights, b2b_mst_shipper_zones, b2b_mst_ODA_types <br>Repository : api_service</span></p>`)}
+    ${section("Technical Implementation", t.tech.length ? list(t.tech) : "")}
     ${section("Workflow", t.workflow.length ? `<div class="flow">${flow}</div>` : "")}
     ${section("Challenges &amp; Solutions", list(t.challenges))}
     ${section("Impact", list(t.impact))}
-    ${section("Related Links", `<ul class="list">${links}</ul>`)}
+    ${section("Related Links", links ? `<ul class="list">${links}</ul>` : "")}
     ${section("Personal Learnings", list(t.learnings))}`;
 }
 
