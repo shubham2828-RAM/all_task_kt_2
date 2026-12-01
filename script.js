@@ -65,17 +65,44 @@ mk("b2b-rate-card", "B2B Rate Card", "tag", "Backend and related functionality f
     url:"https://qa.rapidshyp.com/iworkbench/OrderVerificationCalling/callAssignment",
     workflow: [],
     context: [],  
+    impact: [],
+    links: [],
     contribution: ["Made the whole Call Assignment page and Call Customer page and Call Summary page for order verifiction"],
-    tech:["Database: oms_shipment_ndr_actions, oms_ndr_assigned_calls, oms_shipments, oms_sellers, oms_cpaas_c2c_logs"],
-    challenges:["Challenges in making this manual calling feature, as I need to make the whole flow of order verification through manual calling. I have made the Call Assignment page, Call Customer page and Call Summary page for order verification.In this, type of data this order verification manual call page "],
-    
+    tech:["Database: oms_shipment_ndr_actions, oms_ndr_assigned_calls, oms_shipments, oms_sellers, oms_cpaas_c2c_logs","Repository: api_service, oms_consumer"],
+    challenges:["Challenges in making this manual calling feature, as I need to make the whole flow of order verification through manual calling. I have made the Call Assignment page, Call Customer page and Call Summary page for order verification. In this type of data this order verification manual call page "],
+    learnings: ["I get to know how different type of data is going to be handled in the manual calling feature. Type of issues due to data mapping and how to handle that edge cases, this feature tought me."]
   }),
   mk("whatsapp-sms-email", "WhatsApp, SMS & Email Notifications", "bell", "Communication triggers across WhatsApp, SMS and email.", {
-    context: ["Triggers include Order Created, OOD, Return Pickup Exception, Return OOD and UND_ODA.", "[Add exact business context]"],
-    tech: ["WhatsApp, SMS and email integrations", "Template handling and provider routing", "ZeptoMail MX18 fallback [Add configuration detail]"],
-    workflow: ["Event trigger", "Pick template", "Route to provider", "Fallback if delivery fails [Add exact behaviour]"] }),
-  mk("ndr-shipment-exceptions", "NDR & Shipment Exception Handling", "alert", "NDR workflows, reattempt actions, customer communication and exception handling.", { tech: ["[Add quick-reply / template workflow details]"] }),
-  mk("ticket-management", "Ticket Management", "ticket", "Ticket emails, pickup-not-done cases, status updates and schedulers.", { context: ["[Add how communication events relate to ticket updates]"] }),
+    context: [],
+    impact: [],
+    links: [],
+    url: "https://qa.rapidshyp.com/settings/forwardCommunications/smsAndEmail",
+    contribution:["I need to integrate external service vendors for whatsapp which is meta, for email which is ZeptoMails. Need to handle the fallback for email delivery through Zeptomail and MX18 fallback. And Some issues related to the template handling. Also provided the routing condiitions according to business requirement."],
+    tech: ["WhatsApp and Email integrations", "Template handling and provider routing", "ZeptoMail and MX18 fallback","Database: oms_sellers, oms_cpaas_communication_logs, mst_cpaas_emaill_templates, mst_cpaas_whatsapp_templates, mst_cpaas_sms_templates, mst_cpaas_service, mst_cpaas_service_priority, mst_cpaas_ivr_templates, oms_cpaas_whatsapp_callback","Repository: api_service, oms_consumer, buyer_communication, oms_buyer_communications, mst_buyer_communications"],
+    workflow: ["Event trigger", "Pick template","Sent to cpaas accordingly", "Route to provider", "Fallback if delivery fails"],
+    challenges: ["Challenges in the intrgration of meta for whatsapp, because meta need verification webhook which is used to verfiy the webhook url along with the token, Also I need to handle the webhook callback response which is too nested and need to handle according to webhook type like the webhook type is delivery event or actual message event."],
+    learnings:["Learned how to integrate the external service vendors with our application. Learned how to handle the webhook callback response and how to handle the fallback for email delivery through Zeptomail and MX18 fallback."]
+  }),
+  mk("ndr-shipment-exceptions", "NDR & Shipment Exception Handling", "alert", "NDR workflows, reattempt actions, customer communication and exception handling.", { 
+    context : [],
+    impact: [],
+    links: [],
+    url:["https://qa.rapidshyp.com/iworkbench/operation/ndr_reports"],
+    contribution:["NDR workflows, reattempt actions, customer communication and exception handling."],
+    workflow: ["Order Placed","NDR Marked By Courier", "Request Received By oms_consumer","Call Assignment"],
+    tech: ["Database: oms_shipment_ndr_actions, oms_ndr_assigned_calls, oms_shipment_tracking"],
+    challenges:["Some exceptions are not handled during development, they came across while the feature is live."],
+    learnings:["Some exceptions are useful for learning, as they help us keep things prepared for future or related features."]
+  }),
+  mk("ticket-management", "Ticket Management", "ticket", "Ticket emails, pickup-not-done cases, status updates and schedulers.", {
+    context: [],
+    links:[],
+    impact:[],
+    contribution:["Seller can raise any issue through raising ticket from the seller portal. Iworkbench user can see these tickets from iworkbench."],
+    workflow:["Seller Portal","Ticket Page","Iworkbench Ticket Page"],
+    challenges:["The scheduler developed for automatic ticket resolution contains multiple conditions, so it is important to handle and append those conditions accordingly."],
+    
+  }),
   mk("ivr-calling-metrics", "IVR & Calling Metrics", "headset", "IVR work and NDR manual-call metrics.", { impact: ["[Add metrics only if actual details are available]"] }),
   mk("reports-mis-logging", "Reports, MIS & Logging", "chart", "Reports logger, B2C EDD, vendor MIS and reporting improvements.", {
     tech: ["MongoDB indexing and aggregation"], impact: ["Up to 40% improvement in report performance from MongoDB indexing/aggregation work."] }),
